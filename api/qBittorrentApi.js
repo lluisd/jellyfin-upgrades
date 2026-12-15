@@ -123,9 +123,11 @@ export class QBittorrentApi {
 
   async deleteTorrent(id) {
     try {
-      return await this.client.removeTorrent(id, true)
+      await this.client.removeTorrent(id, true)
     } catch (error) {
-      throw new Error(`Error deleting torrent ${id}: ${error}`)
+      if (!error.message?.includes('Torrent not found')) {
+        throw error;
+      }
     }
   }
 }
